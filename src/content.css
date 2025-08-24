@@ -1,0 +1,271 @@
+/* Modern Content Script Styles for Text Highlighter */
+
+.text-highlighter-popup {
+  position: absolute !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 2px solid #667eea !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'SF Pro Display', sans-serif !important;
+  z-index: 999999 !important;
+  animation: popupFadeIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  pointer-events: auto !important;
+  min-width: 220px !important;
+  max-width: 320px !important;
+  overflow: hidden !important;
+}
+
+@keyframes popupFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.popup-content {
+  padding: 20px 24px !important;
+  font-size: 14px !important;
+  line-height: normal !important;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05)) !important;
+}
+
+.popup-text {
+  margin: 0 0 16px 0 !important;
+  font-size: 15px !important;
+  color: #333 !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.popup-buttons {
+  display: flex !important;
+  gap: 12px !important;
+  justify-content: center !important;
+}
+
+.popup-buttons button {
+  padding: 12px 20px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  font-family: inherit !important;
+  outline: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.popup-buttons button::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent) !important;
+  transition: left 0.5s !important;
+}
+
+.popup-buttons button:hover::before {
+  left: 100% !important;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2) !important;
+  color: white !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3) !important;
+  border: 2px solid transparent !important;
+}
+
+.save-btn:hover {
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4) !important;
+}
+
+.save-btn:active {
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+.cancel-btn {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #667eea !important;
+  border: 2px solid rgba(102, 126, 234, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.cancel-btn:hover {
+  background: rgba(102, 126, 234, 0.1) !important;
+  transform: translateY(-2px) scale(1.05) !important;
+  border-color: #667eea !important;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2) !important;
+}
+
+.cancel-btn:active {
+  transform: translateY(0) scale(1.02) !important;
+}
+
+.text-highlighter-highlight {
+  background: linear-gradient(135deg, #ffeb3b, #ffc107) !important;
+  color: #333 !important;
+  padding: 3px 1px !important;
+  border-radius: 4px !important;
+  box-decoration-break: clone !important;
+  -webkit-box-decoration-break: clone !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  text-decoration: inherit !important;
+  box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3) !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.text-highlighter-highlight::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -2px !important;
+  left: -2px !important;
+  right: -2px !important;
+  bottom: -2px !important;
+  background: linear-gradient(135deg, rgba(255, 235, 59, 0.3), rgba(255, 193, 7, 0.3)) !important;
+  border-radius: 6px !important;
+  z-index: -1 !important;
+  opacity: 0 !important;
+  transition: opacity 0.3s ease !important;
+}
+
+.text-highlighter-highlight:hover::before {
+  opacity: 1 !important;
+}
+
+.text-highlighter-success {
+  position: fixed !important;
+  top: 24px !important;
+  right: 24px !important;
+  background: linear-gradient(135deg, #4caf50, #8bc34a) !important;
+  color: white !important;
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'SF Pro Display', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 32px rgba(76, 175, 80, 0.4) !important;
+  animation: successSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: 1000000 !important;
+  pointer-events: none !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.text-highlighter-error {
+  position: fixed !important;
+  top: 24px !important;
+  right: 24px !important;
+  background: linear-gradient(135deg, #f44336, #e91e63) !important;
+  color: white !important;
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'SF Pro Display', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 32px rgba(244, 67, 53, 0.4) !important;
+  animation: successSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: 1000000 !important;
+  pointer-events: none !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+@keyframes successSlideIn {
+  from {
+    transform: translateX(100%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Pulse animation for loading states */
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.loading-pulse {
+  animation: pulse 1.5s ease-in-out infinite !important;
+}
+
+/* Hover effects for interactive elements */
+.text-highlighter-popup:hover {
+  transform: scale(1.02) !important;
+  box-shadow: 0 25px 70px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .text-highlighter-popup {
+    background: rgba(30, 30, 30, 0.95) !important;
+    border-color: #8b5cf6 !important;
+    color: #ffffff !important;
+  }
+  
+  .popup-content {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(168, 85, 247, 0.1)) !important;
+  }
+  
+  .popup-text {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #8b5cf6, #a855f7) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+  }
+  
+  .save-btn {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7) !important;
+  }
+  
+  .cancel-btn {
+    background: rgba(30, 30, 30, 0.9) !important;
+    color: #8b5cf6 !important;
+    border-color: rgba(139, 92, 246, 0.4) !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .text-highlighter-popup,
+  .text-highlighter-success,
+  .text-highlighter-error,
+  .popup-buttons button {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .popup-buttons button:hover,
+  .save-btn:hover,
+  .cancel-btn:hover {
+    transform: none !important;
+  }
+}
